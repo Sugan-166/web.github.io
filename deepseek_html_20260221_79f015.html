@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrical engineer · portfolio</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f4fa;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+    }
+
+    .engineer-card {
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 20, 50, 0.25);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* header / top zone */
+    .hero {
+      background: linear-gradient(135deg, #0b1a33 0%, #1d3a5c 100%);
+      color: white;
+      padding: 3rem 3rem 2.5rem 3rem;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: linear-gradient(to right bottom, transparent 49%, white 50%);
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .name-title h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .name-title h1 span {
+      font-weight: 300;
+      color: #aac9ff;
+      display: block;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      margin-top: 0.5rem;
+    }
+
+    .badge-credits {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(4px);
+      padding: 1.2rem 2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .badge-credits i {
+      font-size: 2rem;
+      color: #ffd966;
+      margin-bottom: 0.4rem;
+    }
+
+    .badge-credits .credits-count {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .badge-credits .small {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* main two columns */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: white;
+    }
+
+    /* left column — career & experience */
+    .career-col {
+      background: white;
+      padding: 2.5rem 2.5rem 2.5rem 3rem;
+      border-right: 1px solid #e6edf4;
+    }
+
+    .career-col .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0b1a33;
+      margin-bottom: 1.8rem;
+    }
+
+    .career-col .section-title i {
+      color: #1d5b9e;
+      font-size: 1.8rem;
+      width: 2rem;
+    }
+
+    .job-item {
+      margin-bottom: 2.2rem;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+
+    .job-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0f2a44;
+    }
+
+    .job-date {
+      background: #e9eff7;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1d3a5c;
+    }
+
+    .company {
+      font-weight: 500;
+      color: #4a6782;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .company i {
+      font-size: 0.9rem;
+      color: #1d5b9e;
+    }
+
+    .job-desc {
+      color: #2b3f57;
+      margin-left: 0.2rem;
+      padding-left: 1rem;
+      border-left: 3px solid #b5d0f0;
+    }
+
+    .job-desc p {
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      background: #e3ecf7;
+      color: #113355;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* right column — academic + credentials */
+    .academic-col {
+      background: #f9fcff;
+      padding: 2.5rem 3rem 2.5rem 2.5rem;
+    }
+
+    .academic-col .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0b1a33;
+      margin-bottom: 1.8rem;
+    }
+
+    .academic-col .section-title i {
+      color: #1d5b9e;
+      font-size: 1.8rem;
+      width: 2rem;
+    }
+
+    /* degree list */
+    .degree-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      align-items: flex-start;
+    }
+
+    .degree-icon {
+      background: #ddeeff;
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1d5b9e;
+      font-size: 1.5rem;
+    }
+
+    .degree-content h3 {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #102b41;
+    }
+
+    .degree-content .meta {
+      font-weight: 500;
+      color: #3d5f7c;
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    .degree-content .meta i {
+      font-size: 0.8rem;
+      margin-right: 4px;
+      color: #6c8fb0;
+    }
+
+    .degree-content p {
+      color: #2d4b6b;
+      font-size: 0.95rem;
+    }
+
+    /* credentials section (inside right column) */
+    .credentials-block {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #cbddec;
+    }
+
+    .credential-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .credential-item {
+      background: white;
+      border-radius: 18px;
+      padding: 1.1rem 1.5rem;
+      box-shadow: 0 6px 12px -6px rgba(0, 40, 70, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      border: 1px solid #e9f0f8;
+      transition: 0.2s;
+    }
+
+    .credential-item:hover {
+      border-color: #aac4e5;
+      background: #f5faff;
+    }
+
+    .credential-icon {
+      font-size: 2rem;
+      width: 3rem;
+      text-align: center;
+      color: #1d5b9e;
+    }
+
+    .credential-info h4 {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0e253b;
+    }
+
+    .credential-info .issuer {
+      color: #527a9f;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .credential-info .issuer i {
+      font-size: 0.75rem;
+      color: #748ea8;
+    }
+
+    /* footer / extra credits summary */
+    .footer-credits {
+      background: #e5effa;
+      padding: 1.3rem 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      color: #0e2a42;
+      border-top: 1px solid #c8dbf0;
+    }
+
+    .footer-credits .total span {
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: #003366;
+      margin-right: 0.5rem;
+    }
+
+    .footer-credits .total i {
+      color: #1d5b9e;
+      margin-right: 0.5rem;
+    }
+
+    .footer-note {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .footer-note i {
+      font-size: 1.8rem;
+      opacity: 0.7;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #d8e6f5;
+      margin: 1.8rem 0 1rem;
+    }
+
+    /* responsive */
+    @media (max-width: 850px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+
+      .career-col {
+        border-right: 0;
+        border-bottom: 1px solid #e0eaf3;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 2rem 1.5rem;
+      }
+      .footer-credits {
+        flex-direction: column;
+        align-items: start;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="engineer-card">
+    <!-- header: name + big credits badge -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="name-title">
+          <h1>
+            Dr. Elena Vasquez<span>chartered electrical engineer · M.Sc., Ph.D.</span>
+          </h1>
+        </div>
+        <div class="badge-credits">
+          <i class="fas fa-certificate"></i>
+          <div class="credits-count">37</div>
+          <div class="small">professional credits</div>
+          <div style="font-size:0.8rem; margin-top:4px;">IEEE & IET</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- main split: career left / academic+credentials right -->
+    <div class="main-content">
+      <!-- LEFT COLUMN : CAREER -->
+      <div class="career-col">
+        <div class="section-title">
+          <i class="fas fa-bolt"></i>
+          <span>Electrical engineering career</span>
+        </div>
+
+        <div class="job-item">
+          <div class="job-header">
+            <span class="job-title">Senior Power Systems Engineer</span>
+            <span class="job-date">2021 – present</span>
+          </div>
+          <div class="company"><i class="fas fa-building"></i> gridX solutions · Austin, TX</div>
+          <div class="job-desc">
+            <p>Lead design of protection coordination for 34.5 kV distribution networks. Spearheaded digital twin project for fault analysis, reducing outage duration by 22%.</p>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">ETAP</span>
+            <span class="skill-tag">PSCAD</span>
+            <span class="skill-tag">relay coordination</span>
+            <span class="skill-tag">IEC 61850</span>
+          </div>
+        </div>
+
+        <div class="job-item">
+          <div class="job-header">
+            <span class="job-title">Electrical design & automation engineer</span>
+            <span class="job-date">2017 – 2021</span>
+          </div>
+          <div class="company"><i class="fas fa-building"></i> altEnergy corp · San Francisco, CA</div>
+          <div class="job-desc">
+            <p>Developed control schemes for PV + storage plants (up to 80 MW). Commissioned SEL relays and programmed PLCs for grid‑forming inverters.</p>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">PLC</span>
+            <span class="skill-tag">SCADA</span>
+            <span class="skill-tag">PVSyst</span>
+            <span class="skill-tag">SEL RTAC</span>
+            <span class="skill-tag">Python</span>
+          </div>
+        </div>
+
+        <div class="job-item">
+          <div class="job-header">
+            <span class="job-title">Junior electrical engineer (power)</span>
+            <span class="job-date">2015 – 2017</span>
+          </div>
+          <div class="company"><i class="fas fa-building"></i> AECOM technology · London, UK</div>
+          <div class="job-desc">
+            <p>Assisted in load flow studies for urban infrastructure projects. Prepared single‑line diagrams and cable sizing for 11kV/415V substations.</p>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">AutoCAD</span>
+            <span class="skill-tag">DigSILENT</span>
+            <span class="skill-tag">BS 7671</span>
+          </div>
+        </div>
+        
+        <!-- subtle extra career note (achievements) -->
+        <div style="margin-top: 2rem; background: #f1f7fe; border-radius: 20px; padding: 1rem 1.2rem;">
+          <i class="fas fa-trophy" style="color: #1d5b9e; margin-right: 10px;"></i>
+          <strong style="color:#113b5e;">Career highlights:</strong> IEEE senior member · awarded "Young power engineer 2020" by IET · 3 patents in microgrid protection.
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN : ACADEMIC BACKGROUND + CREDENTIALS -->
+      <div class="academic-col">
+        <div class="section-title">
+          <i class="fas fa-graduation-cap"></i>
+          <span>Academic background</span>
+        </div>
+
+        <!-- degrees -->
+        <div class="degree-item">
+          <div class="degree-icon"><i class="fas fa-microchip"></i></div>
+          <div class="degree-content">
+            <h3>Ph.D. in Electrical Engineering (power systems)</h3>
+            <div class="meta"><i class="fas fa-university"></i> Stanford University · 2015 – 2019</div>
+            <p>Dissertation: “Adaptive protection schemes for grids with high inverter‑based resources”. <br> Advisor: Prof. L. M. Torres.</p>
+          </div>
+        </div>
+
+        <div class="degree-item">
+          <div class="degree-icon"><i class="fas fa-bolt"></i></div>
+          <div class="degree-content">
+            <h3>M.Sc. in Electrical and Electronic Engineering</h3>
+            <div class="meta"><i class="fas fa-university"></i> ETH Zürich · 2013 – 2015</div>
+            <p>Focus on energy systems & power electronics. Thesis on modular multilevel converters for HVDC.</p>
+          </div>
+        </div>
+
+        <div class="degree-item">
+          <div class="degree-icon"><i class="fas fa-calculator"></i></div>
+          <div class="degree-content">
+            <h3>B.Eng. (Hons) Electrical and Electronic Engineering</h3>
+            <div class="meta"><i class="fas fa-university"></i> University of Manchester · 2010 – 2013</div>
+            <p>First‑class honours. Final year project: IoT‑based energy monitoring.</p>
+          </div>
+        </div>
+
+        <!-- CREDENTIALS block (inside academic column) -->
+        <div class="credentials-block">
+          <div class="section-title" style="margin-bottom: 1rem;">
+            <i class="fas fa-id-card"></i>
+            <span>Credentials & licences</span>
+          </div>
+          <div class="credential-grid">
+            <div class="credential-item">
+              <div class="credential-icon"><i class="fas fa-user-graduate"></i></div>
+              <div class="credential-info">
+                <h4>Professional Engineer (PE) – Electrical</h4>
+                <div class="issuer"><i class="fas fa-building"></i> Texas Board of Professional Engineers · #112345</div>
+              </div>
+            </div>
+            <div class="credential-item">
+              <div class="credential-icon"><i class="fas fa-chart-line"></i></div>
+              <div class="credential-info">
+                <h4>IEEE Senior Member</h4>
+                <div class="issuer"><i class="fas fa-globe"></i> Institute of Electrical and Electronics Engineers (since 2022)</div>
+              </div>
+            </div>
+            <div class="credential-item">
+              <div class="credential-icon"><i class="fas fa-solar-panel"></i></div>
+              <div class="credential-info">
+                <h4>NABCEP PV Design Specialist</h4>
+                <div class="issuer"><i class="fas fa-calendar-alt"></i> credential ID: NABCEP-PVD-21047 · expires 2026</div>
+              </div>
+            </div>
+            <div class="credential-item">
+              <div class="credential-icon"><i class="fas fa-shield-alt"></i></div>
+              <div class="credential-info">
+                <h4>Certified protection professional – NETA level III</h4>
+                <div class="issuer"><i class="fas fa-certificate"></i> InterNational Electrical Testing Association</div>
+              </div>
+            </div>
+          </div>
+          <!-- additional small credits list (cumulative) -->
+          <div style="margin-top: 1.2rem; background: white; border-radius: 18px; padding: 1rem 1.5rem; border: 1px solid #dbeaf5;">
+            <i class="fas fa-medal" style="color: #1d5b9e;"></i>
+            <span style="font-weight:600; margin-left: 8px;">Further credentials (CEUs, workshops):</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.7rem 1.5rem; margin-top: 0.7rem;">
+              <span>🔹 12× IEEE PES webinars (24 PDH)</span>
+              <span>🔹 ETAP advanced certification</span>
+              <span>🔹 IEC 61850 engineering level 1</span>
+              <span>🔹 NFPA 70E (arc flash) trainer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer: total credits summary (like a professional development tally) -->
+    <div class="footer-credits">
+      <div class="total">
+        <i class="fas fa-database"></i>
+        <span>37</span> total continuing education credits
+      </div>
+      <div class="footer-note">
+        <i class="fas fa-qrcode"></i>
+        <span>#electrical engineer · lifelong learner</span>
+        <i class="fas fa-ruler-combined" style="margin-left: 0.5rem;"></i>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
